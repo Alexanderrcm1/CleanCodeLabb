@@ -42,6 +42,32 @@ class Program
 			}
 		}
 	}
+	public interface IUserInterface
+	{
+		public string GetInputString();
+		public void WriteLine(string message);
+		public double GetInputNumber();
+	}
+
+	public class ConsoleUi : IUserInterface
+	{
+		public string GetInputString() => Console.ReadLine() ?? "";
+		public void WriteLine(string message) => Console.WriteLine(message);
+		public double GetInputNumber()
+		{
+			double number;
+			while (true)
+			{
+				string input = GetInputString();
+				if (double.TryParse(input, out number))
+				{
+					return number;
+				}
+				WriteLine("Invalid input. Enter a valid number.");
+			}
+		}
+	}
+	
 	static string makeGoal()
 	{
 		Random randomGenerator = new Random();
