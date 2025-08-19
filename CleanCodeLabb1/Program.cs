@@ -11,23 +11,23 @@ class Program
 
 		while (gameOn)
 		{
-			string goal = makeGoal();
+			string numberToGuess = createNumberToGuess();
 
 			
 			Console.WriteLine("New game:\n");
 			//comment out or remove next line to play real games!
-			Console.WriteLine("For practice, number is: " + goal + "\n");
+			Console.WriteLine("For practice, number is: " + numberToGuess + "\n");
 			string guess = Console.ReadLine();
 			
 			int nGuess = 1;
-			string bbcc = checkBC(goal, guess);
+			string bbcc = checkBC(numberToGuess, guess);
 			Console.WriteLine(bbcc + "\n");
 			while (bbcc != "BBBB,")
 			{
 				nGuess++;
 				guess = Console.ReadLine();
 				Console.WriteLine(guess + "\n");
-				bbcc = checkBC(goal, guess);
+				bbcc = checkBC(numberToGuess, guess);
 				Console.WriteLine(bbcc + "\n");
 			}
 			StreamWriter output = new StreamWriter("result.txt", append: true);
@@ -68,7 +68,7 @@ class Program
 		}
 	}
 	
-	static string makeGoal()
+	static string createNumberToGuess()
 	{
 		Random randomGenerator = new Random();
 		string goal = "";
