@@ -11,7 +11,7 @@ class Program
 
 		while (gameOn)
 		{
-			string numberToGuess = createNumberToGuess();
+			string numberToGuess = CreateNumberToGuess();
 
 			
 			Console.WriteLine("New game:\n");
@@ -68,7 +68,7 @@ class Program
 		}
 	}
 	
-	static string createNumberToGuess()
+	static string CreateNumberToGuess()
 	{
 		Random randomGenerator = new Random();
 		string goal = "";
