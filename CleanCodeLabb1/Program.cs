@@ -19,22 +19,22 @@ class Program
 			Console.WriteLine("For practice, number is: " + numberToGuess + "\n");
 			string playerGuess = Console.ReadLine();
 			
-			int nGuess = 1;
+			int numberOfGuesses = 1;
 			string bbcc = checkBC(numberToGuess, playerGuess);
 			Console.WriteLine(bbcc + "\n");
 			while (bbcc != "BBBB,")
 			{
-				nGuess++;
+				numberOfGuesses++;
 				playerGuess = Console.ReadLine();
 				Console.WriteLine(playerGuess + "\n");
 				bbcc = checkBC(numberToGuess, playerGuess);
 				Console.WriteLine(bbcc + "\n");
 			}
 			StreamWriter output = new StreamWriter("result.txt", append: true);
-			output.WriteLine(playerName + "#&#" + nGuess);
+			output.WriteLine(playerName + "#&#" + numberOfGuesses);
 			output.Close();
 			showTopList();
-			Console.WriteLine("Correct, it took " + nGuess + " guesses\nContinue?");
+			Console.WriteLine("Correct, it took " + numberOfGuesses + " guesses\nContinue?");
 			string answer = Console.ReadLine();
 			if (answer != null && answer != "" && answer.Substring(0, 1) == "n")
 			{
