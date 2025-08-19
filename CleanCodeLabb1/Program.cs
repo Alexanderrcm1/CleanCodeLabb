@@ -5,11 +5,11 @@ class Program
 	public static void Main(string[] args)
 	{
 
-		bool playOn = true;
+		bool gameOn = true;
 		Console.WriteLine("Enter your user name:\n");
 		string name = Console.ReadLine();
 
-		while (playOn)
+		while (gameOn)
 		{
 			string goal = makeGoal();
 
@@ -38,7 +38,7 @@ class Program
 			string answer = Console.ReadLine();
 			if (answer != null && answer != "" && answer.Substring(0, 1) == "n")
 			{
-				playOn = false;
+				gameOn = false;
 			}
 		}
 	}
