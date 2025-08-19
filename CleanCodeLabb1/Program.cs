@@ -7,7 +7,7 @@ class Program
 
 		bool gameOn = true;
 		Console.WriteLine("Enter your user name:\n");
-		string name = Console.ReadLine();
+		string playerName = Console.ReadLine();
 
 		while (gameOn)
 		{
@@ -31,7 +31,7 @@ class Program
 				Console.WriteLine(bbcc + "\n");
 			}
 			StreamWriter output = new StreamWriter("result.txt", append: true);
-			output.WriteLine(name + "#&#" + nGuess);
+			output.WriteLine(playerName + "#&#" + nGuess);
 			output.Close();
 			showTopList();
 			Console.WriteLine("Correct, it took " + nGuess + " guesses\nContinue?");
