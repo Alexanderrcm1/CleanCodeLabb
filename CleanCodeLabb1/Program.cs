@@ -5,39 +5,60 @@ class Program
 	public static void Main(string[] args)
 	{
 
-		var game = new Game();
-		Console.WriteLine("Enter your user name:\n");
-		string playerName = Console.ReadLine();
+		Game game = new Game();
+		IUserInterface ui = new ConsoleUi();
+		Player player = new Player();
+		ui.WriteLine("Enter your user name:\n");
+		player.SetName(ui);
 
 		while (game.IsActive)
 		{
-			Console.WriteLine("New game:\n");
+			ui.WriteLine("New game:\n");
 			//comment out or remove next line to play real games!
-			Console.WriteLine("For practice, number is: " + game.NumberToGuess + "\n");
-			string playerGuess = Console.ReadLine();
+			ui.WriteLine("For practice, number is: " + game.NumberToGuess + "\n");
+			player.MakeAGuess(ui);
 			
-			int numberOfGuesses = 1;
-			string result = game.GetResult(game.NumberToGuess, playerGuess);
+			player.NumberOfGuesses = 1;
+			string result = game.GetResult(game.NumberToGuess, player.Guess);
 			Console.WriteLine(result + "\n");
 			while (result != "BBBB,")
 			{
-				numberOfGuesses++;
-				playerGuess = Console.ReadLine();
-				Console.WriteLine(playerGuess + "\n");
-				result = game.GetResult(game.NumberToGuess, playerGuess);
-				Console.WriteLine(result + "\n");
+				player.NumberOfGuesses++;
+				player.MakeAGuess(ui);
+				ui.WriteLine(player.Guess + "\n");
+				result = game.GetResult(game.NumberToGuess, player.Guess);
+				ui.WriteLine(result + "\n");
 			}
 			StreamWriter output = new StreamWriter("result.txt", append: true);
-			output.WriteLine(playerName + "#&#" + numberOfGuesses);
+			output.WriteLine(player.Name + "#&#" + player.NumberOfGuesses);
 			output.Close();
 			showTopList();
-			Console.WriteLine("Correct, it took " + numberOfGuesses + " guesses\nContinue?");
+			Console.WriteLine("Correct, it took " + player.NumberOfGuesses + " guesses\nContinue?");
 			string answer = Console.ReadLine();
 			if (answer != null && answer != "" && answer.Substring(0, 1) == "n")
 			{
 				game.IsActive = false;
 			}
 		}
+	}
+	
+	public class Player
+	{
+		public string Name { get; private set; }
+		public string Guess { get; set; }
+		public int NumberOfGuesses { get; set; }
+	
+		public void SetName(IUserInterface ui)
+		{
+			Name = ui.GetInputString();
+		}
+
+		public void MakeAGuess(IUserInterface ui)
+		{
+			Guess = ui.GetInputString();
+		}
+		
+		
 	}
 	public interface IUserInterface
 	{
@@ -115,32 +136,6 @@ class Program
 			return "BBBB".Substring(0, bulls) + "," + "CCCC".Substring(0, cows);
 		}
 	}
-
-	// static string GetResult(string numberToGuess, string playerGuess)
-	// {
-	// 	int cows = 0, bulls = 0;
-	// 	playerGuess += "    ";     // if player entered less than 4 chars
-	// 	for (int i = 0; i < 4; i++)
-	// 	{
-	// 		for (int j = 0; j < 4; j++)
-	// 		{
-	// 			if (numberToGuess[i] == playerGuess[j])
-	// 			{
-	// 				if (i == j)
-	// 				{
-	// 					bulls++;
-	// 				}
-	// 				else
-	// 				{
-	// 					cows++;
-	// 				}
-	// 			}
-	// 		}
-	// 	}
-	// 	return "BBBB".Substring(0, bulls) + "," + "CCCC".Substring(0, cows);
-	// }
-
-
 	static void showTopList()
 	{
 		StreamReader input = new StreamReader("result.txt");
