@@ -7,26 +7,26 @@ class Program
 
 		Game game = new Game();
 		IUserInterface ui = new ConsoleUi();
-		Player player = new Player();
+		PlayerController playerController = new PlayerController();
 		ui.WriteLine("Enter your user name:\n");
-		player.SetName(ui);
+		Player player = new Player(ui.GetInputString());
 
 		while (game.IsActive)
 		{
 			ui.WriteLine("New game:\n");
 			//comment out or remove next line to play real games!
 			ui.WriteLine("For practice, number is: " + game.NumberToGuess + "\n");
-			player.MakeAGuess(ui);
+			playerController.Guess(player, ui.GetInputString());
 			
-			player.NumberOfGuesses = 1;
-			string result = game.GetResult(game.NumberToGuess, player.Guess);
+			playerController.IncrementNumberOfGuesses(player);
+			string result = game.GetResult(game.NumberToGuess, player.CurrentGuess);
 			Console.WriteLine(result + "\n");
 			while (result != "BBBB,")
 			{
-				player.NumberOfGuesses++;
-				player.MakeAGuess(ui);
-				ui.WriteLine(player.Guess + "\n");
-				result = game.GetResult(game.NumberToGuess, player.Guess);
+				playerController.IncrementNumberOfGuesses(player);
+				playerController.Guess(player, ui.GetInputString());
+				ui.WriteLine(player.CurrentGuess + "\n");
+				result = game.GetResult(game.NumberToGuess, player.CurrentGuess);
 				ui.WriteLine(result + "\n");
 			}
 			StreamWriter output = new StreamWriter("result.txt", append: true);
@@ -40,25 +40,6 @@ class Program
 				game.IsActive = false;
 			}
 		}
-	}
-	
-	public class Player
-	{
-		public string Name { get; private set; }
-		public string Guess { get; set; }
-		public int NumberOfGuesses { get; set; }
-	
-		public void SetName(IUserInterface ui)
-		{
-			Name = ui.GetInputString();
-		}
-
-		public void MakeAGuess(IUserInterface ui)
-		{
-			Guess = ui.GetInputString();
-		}
-		
-		
 	}
 	public interface IUserInterface
 	{
@@ -168,14 +149,55 @@ class Program
 		input.Close();
 	}
 }
+public class Player
+{
+	public string Name { get; private set; }
+	public string CurrentGuess { get; set; }
+	public int NumberOfGuesses { get; set; }
+	public int TotalGuesses { get; set; }
+	public int TotalGames { get; set; }
 
-class PlayerData
+	public Player(string name)
+	{
+		Name = name;
+		NumberOfGuesses = 0;
+	}
+	public void IncrementNumberOfGuesses()
+	{
+		NumberOfGuesses++;
+	}
+
+	public void UpdateTotalGamesAndGuesses()
+	{
+		TotalGuesses += NumberOfGuesses;
+		TotalGames++;
+	}
+}
+
+public class PlayerController
+{
+	public void Guess(Player player, string guess)
+	{
+		player.CurrentGuess = guess;
+	}
+
+	public void IncrementNumberOfGuesses(Player player)
+	{
+		player.NumberOfGuesses++;
+	}
+
+	public void UpdateTotalGuesses(Player player, int guesses)
+	{
+		player.TotalGuesses += guesses;
+	}
+}
+public class PlayerData
 {
 	public string Name { get; private set; }
     public int NGames { get; private set; }
 	int totalGuess;
 	
-
+ 
 	public PlayerData(string name, int guesses)
 	{
 		this.Name = name;
