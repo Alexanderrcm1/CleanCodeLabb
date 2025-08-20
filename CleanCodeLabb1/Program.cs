@@ -17,15 +17,15 @@ class Program
 			string playerGuess = Console.ReadLine();
 			
 			int numberOfGuesses = 1;
-			string bbcc = checkBC(game.NumberToGuess, playerGuess);
-			Console.WriteLine(bbcc + "\n");
-			while (bbcc != "BBBB,")
+			string result = game.GetResult(game.NumberToGuess, playerGuess);
+			Console.WriteLine(result + "\n");
+			while (result != "BBBB,")
 			{
 				numberOfGuesses++;
 				playerGuess = Console.ReadLine();
 				Console.WriteLine(playerGuess + "\n");
-				bbcc = checkBC(game.NumberToGuess, playerGuess);
-				Console.WriteLine(bbcc + "\n");
+				result = game.GetResult(game.NumberToGuess, playerGuess);
+				Console.WriteLine(result + "\n");
 			}
 			StreamWriter output = new StreamWriter("result.txt", append: true);
 			output.WriteLine(playerName + "#&#" + numberOfGuesses);
@@ -90,31 +90,55 @@ class Program
 			}
 			return numberToGuess;
 		}
-	}
-
-	static string checkBC(string goal, string guess)
-	{
-		int cows = 0, bulls = 0;
-		guess += "    ";     // if player entered less than 4 chars
-		for (int i = 0; i < 4; i++)
+		
+		public string GetResult(string numberToGuess, string playerGuess)
 		{
-			for (int j = 0; j < 4; j++)
+			int cows = 0, bulls = 0;
+			playerGuess += "    ";     // if player entered less than 4 chars
+			for (int i = 0; i < 4; i++)
 			{
-				if (goal[i] == guess[j])
+				for (int j = 0; j < 4; j++)
 				{
-					if (i == j)
+					if (numberToGuess[i] == playerGuess[j])
 					{
-						bulls++;
-					}
-					else
-					{
-						cows++;
+						if (i == j)
+						{
+							bulls++;
+						}
+						else
+						{
+							cows++;
+						}
 					}
 				}
 			}
+			return "BBBB".Substring(0, bulls) + "," + "CCCC".Substring(0, cows);
 		}
-		return "BBBB".Substring(0, bulls) + "," + "CCCC".Substring(0, cows);
 	}
+
+	// static string GetResult(string numberToGuess, string playerGuess)
+	// {
+	// 	int cows = 0, bulls = 0;
+	// 	playerGuess += "    ";     // if player entered less than 4 chars
+	// 	for (int i = 0; i < 4; i++)
+	// 	{
+	// 		for (int j = 0; j < 4; j++)
+	// 		{
+	// 			if (numberToGuess[i] == playerGuess[j])
+	// 			{
+	// 				if (i == j)
+	// 				{
+	// 					bulls++;
+	// 				}
+	// 				else
+	// 				{
+	// 					cows++;
+	// 				}
+	// 			}
+	// 		}
+	// 	}
+	// 	return "BBBB".Substring(0, bulls) + "," + "CCCC".Substring(0, cows);
+	// }
 
 
 	static void showTopList()
