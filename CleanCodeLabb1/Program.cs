@@ -6,14 +6,11 @@ class Program
 	{
 
 		var game = new Game();
-		// bool gameOn = true;
 		Console.WriteLine("Enter your user name:\n");
 		string playerName = Console.ReadLine();
 
 		while (game.IsActive)
 		{
-			// string numberToGuess = CreateNumberToGuess();
-			
 			Console.WriteLine("New game:\n");
 			//comment out or remove next line to play real games!
 			Console.WriteLine("For practice, number is: " + game.NumberToGuess + "\n");
@@ -93,24 +90,6 @@ class Program
 			}
 			return numberToGuess;
 		}
-	}
-	
-	static string CreateNumberToGuess()
-	{
-		Random randomGenerator = new Random();
-		string goal = "";
-		for (int i = 0; i < 4; i++)
-		{
-			int random = randomGenerator.Next(10);
-			string randomDigit = "" + random;
-			while (goal.Contains(randomDigit))
-			{
-				random = randomGenerator.Next(10);
-				randomDigit = "" + random;
-			}
-			goal = goal + randomDigit;
-		}
-		return goal;
 	}
 
 	static string checkBC(string goal, string guess)
