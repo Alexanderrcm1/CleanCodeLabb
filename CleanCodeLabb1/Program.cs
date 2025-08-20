@@ -5,29 +5,29 @@ class Program
 	public static void Main(string[] args)
 	{
 
-		bool gameOn = true;
+		var game = new Game();
+		// bool gameOn = true;
 		Console.WriteLine("Enter your user name:\n");
 		string playerName = Console.ReadLine();
 
-		while (gameOn)
+		while (game.IsActive)
 		{
-			string numberToGuess = CreateNumberToGuess();
-
+			// string numberToGuess = CreateNumberToGuess();
 			
 			Console.WriteLine("New game:\n");
 			//comment out or remove next line to play real games!
-			Console.WriteLine("For practice, number is: " + numberToGuess + "\n");
+			Console.WriteLine("For practice, number is: " + game.NumberToGuess + "\n");
 			string playerGuess = Console.ReadLine();
 			
 			int numberOfGuesses = 1;
-			string bbcc = checkBC(numberToGuess, playerGuess);
+			string bbcc = checkBC(game.NumberToGuess, playerGuess);
 			Console.WriteLine(bbcc + "\n");
 			while (bbcc != "BBBB,")
 			{
 				numberOfGuesses++;
 				playerGuess = Console.ReadLine();
 				Console.WriteLine(playerGuess + "\n");
-				bbcc = checkBC(numberToGuess, playerGuess);
+				bbcc = checkBC(game.NumberToGuess, playerGuess);
 				Console.WriteLine(bbcc + "\n");
 			}
 			StreamWriter output = new StreamWriter("result.txt", append: true);
@@ -38,7 +38,7 @@ class Program
 			string answer = Console.ReadLine();
 			if (answer != null && answer != "" && answer.Substring(0, 1) == "n")
 			{
-				gameOn = false;
+				game.IsActive = false;
 			}
 		}
 	}
@@ -65,6 +65,33 @@ class Program
 				}
 				WriteLine("Invalid input. Enter a valid number.");
 			}
+		}
+	}
+
+	public class Game
+	{
+		public bool IsActive { get; set; }
+		public string NumberToGuess { get; private set; }
+
+		public Game()
+		{
+			IsActive = true;
+			NumberToGuess = GetNumberToGuess();
+		}
+		public string GetNumberToGuess()
+		{
+			Random randomNumberGenerator = new Random();
+			string numberToGuess = "";
+			for (int i = 0; i < 4; i++)
+			{
+				string randomNumber = Convert.ToString(randomNumberGenerator.Next(10));
+				while (numberToGuess.Contains(randomNumber))
+				{
+					randomNumber = Convert.ToString(randomNumberGenerator.Next(10));
+				}
+				numberToGuess += randomNumber;
+			}
+			return numberToGuess;
 		}
 	}
 	
