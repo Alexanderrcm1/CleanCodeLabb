@@ -26,11 +26,12 @@ class Program
 				result = game.GetResult(game.NumberToGuess, player.CurrentGuess);
 				ui.WriteLine(result + "\n");
 			}
-			StreamWriter output = new StreamWriter("result.txt", append: true);
-			output.WriteLine(player.Name + "#&#" + player.NumberOfGuesses);
-			output.Close();
-			showTopList();
+			FileManager fileManager = new FileManager("result.txt");
+			fileManager.WriteResult(player);
+			var leaderBoard = new LeaderBoard(fileManager.ReadResults(), ui);
+			leaderBoard.Show();
 			Console.WriteLine("Correct, it took " + player.NumberOfGuesses + " guesses\nContinue?");
+			
 			string answer = Console.ReadLine();
 			if (answer != null && answer != "" && answer.Substring(0, 1) == "n")
 			{
@@ -114,62 +115,73 @@ class Program
 			return "BBBB".Substring(0, bulls) + "," + "CCCC".Substring(0, cows);
 		}
 	}
-	static void showTopList()
+
+	public class LeaderBoard
 	{
-		StreamReader input = new StreamReader("result.txt");
-		List<PlayerData> results = new List<PlayerData>();
-		string line;
-		while ((line = input.ReadLine()) != null)
+		public List<PlayerData> Results { get; set; }
+		public IUserInterface Ui { get; set; }
+		public LeaderBoard(List<PlayerData> results, IUserInterface ui)
 		{
-			string[] nameAndScore = line.Split(new string[] { "#&#" }, StringSplitOptions.None);
-			string name = nameAndScore[0];
-			int guesses = Convert.ToInt32(nameAndScore[1]);
-			PlayerData pd = new PlayerData(name, guesses);
-			int pos = results.IndexOf(pd);
-			if (pos < 0)
-			{
-				results.Add(pd);
-			}
-			else
-			{
-				results[pos].Update(guesses);
-			}
-			
-			
+			Results = results;
+			Ui = ui;
 		}
-		results.Sort((p1, p2) => p1.Average().CompareTo(p2.Average()));
-		Console.WriteLine("Player   games average");
-		foreach (PlayerData p in results)
+		public void Show()
 		{
-			Console.WriteLine(string.Format("{0,-9}{1,5:D}{2,9:F2}", p.Name, p.TotalGames, p.Average()));
+			Results.Sort((p1, p2) => p1.Average().CompareTo(p2.Average()));
+			Ui.WriteLine("Player   games average");
+			foreach (PlayerData player in Results)
+			{
+				Console.WriteLine(string.Format("{0,-9}{1,5:D}{2,9:F2}", player.Name, player.TotalGames, player.Average()));
+			}
 		}
-		input.Close();
 	}
 }
 
 public class FileManager
 {
-	public string Path { get; set; }
+	public string FilePath { get; set; }
 
 	public FileManager(string path)
 	{
-		Path = path;
+		FilePath = path;
 	}
 
 	public void WriteResult(Player player)
 	{
-		using (StreamWriter writer = new StreamWriter(Path, append: true))
+		using (StreamWriter writer = new StreamWriter(FilePath, append: true))
 		{
 			writer.WriteLine(player.Name + "#&#" + player.NumberOfGuesses);
 		}
 	}
 
-	public void ReadResults()
+	public List<PlayerData> ReadResults()
 	{
-		
+		var results = new List<PlayerData>();
+		if (File.Exists(FilePath))
+		{
+			using (var reader = new StreamReader(FilePath))
+			{
+				string line;
+				while ((line = reader.ReadLine()) != null)
+				{
+					string[] nameAndGuesses = line.Split(new string[] { "#&#" }, StringSplitOptions.None);
+					string name = nameAndGuesses[0];
+					int guesses = int.Parse(nameAndGuesses[1]);
+					PlayerData playerData = new PlayerData(name, guesses);
+					int position = results.IndexOf(playerData);
+					if (position < 0)
+					{
+						results.Add(playerData);
+					}
+					else
+					{
+						results[position].Update(guesses);
+					}
+				}
+			}	
+		}
+		return results;
 	}
-	
-	
 }
 public class Player
 {
