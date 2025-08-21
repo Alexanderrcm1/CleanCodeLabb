@@ -18,7 +18,7 @@ class Program
 			player.Guess(ui.GetInputString());
 			
 			string result = game.GetResult(game.NumberToGuess, player.CurrentGuess);
-			Console.WriteLine(result + "\n");
+			ui.WriteLine(result + "\n");
 			while (result != "BBBB,")
 			{
 				player.Guess(ui.GetInputString());
@@ -30,9 +30,9 @@ class Program
 			fileManager.WriteResult(player);
 			var leaderBoard = new LeaderBoard(fileManager.ReadResults(), ui);
 			leaderBoard.Show();
-			Console.WriteLine("Correct, it took " + player.NumberOfGuesses + " guesses\nContinue?");
+			ui.WriteLine("Correct, it took " + player.NumberOfGuesses + " guesses\nContinue?");
 			
-			string answer = Console.ReadLine();
+			string answer = ui.GetInputString();
 			if (answer != null && answer != "" && answer.Substring(0, 1) == "n")
 			{
 				game.IsActive = false;
