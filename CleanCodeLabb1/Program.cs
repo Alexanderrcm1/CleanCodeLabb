@@ -141,18 +141,41 @@ class Program
 		Console.WriteLine("Player   games average");
 		foreach (PlayerData p in results)
 		{
-			Console.WriteLine(string.Format("{0,-9}{1,5:D}{2,9:F2}", p.Name, p.NGames, p.Average()));
+			Console.WriteLine(string.Format("{0,-9}{1,5:D}{2,9:F2}", p.Name, p.TotalGames, p.Average()));
 		}
 		input.Close();
 	}
+}
+
+public class FileManager
+{
+	public string Path { get; set; }
+
+	public FileManager(string path)
+	{
+		Path = path;
+	}
+
+	public void WriteResult(Player player)
+	{
+		using (StreamWriter writer = new StreamWriter(Path, append: true))
+		{
+			writer.WriteLine(player.Name + "#&#" + player.NumberOfGuesses);
+		}
+	}
+
+	public void ReadResults()
+	{
+		
+	}
+	
+	
 }
 public class Player
 {
 	public string Name { get; private set; }
 	public string CurrentGuess { get; set; }
 	public int NumberOfGuesses { get; set; }
-	public int TotalGuesses { get; set; }
-	public int TotalGames { get; set; }
 
 	public Player(string name)
 	{
@@ -165,36 +188,30 @@ public class Player
 		CurrentGuess = guess;
 		NumberOfGuesses++;
 	}
-
-	public void FinishGame()
-	{
-		TotalGuesses += NumberOfGuesses;
-		TotalGames++;
-	}
 }
 public class PlayerData
 {
 	public string Name { get; private set; }
-    public int NGames { get; private set; }
-	int totalGuess;
+    public int TotalGames { get; private set; }
+	int TotalGuesses;
 	
  
 	public PlayerData(string name, int guesses)
 	{
 		this.Name = name;
-		NGames = 1;
-		totalGuess = guesses;
+		TotalGames = 1;
+		TotalGuesses = guesses;
 	}
 
 	public void Update(int guesses)
 	{
-		totalGuess += guesses;
-		NGames++;
+		TotalGuesses += guesses;
+		TotalGames++;
 	}
 
 	public double Average()
 	{
-		return (double)totalGuess / NGames;
+		return (double)TotalGuesses / TotalGames;
 	}
 
 	
