@@ -5,8 +5,8 @@ class Program
 	public static void Main(string[] args)
 	{
 		IUserInterface ui = new ConsoleUi();
-		IFileManager fileManager = new TextFileManager("result.txt");
-		GameController controller = new GameController(ui, fileManager);
+		IDataStore dataStore = new TextFileStore("result.txt");
+		GameController controller = new GameController(ui, dataStore);
 		controller.Run();
 	}
 	
@@ -15,13 +15,13 @@ class Program
 		private string _correctGuess = "BBBB,";
 		public Game Game { get; set; }
 		public IUserInterface Ui { get; set; }
-		public IFileManager FileManager { get; set; }
+		public IDataStore DataStore { get; set; }
 		public Player Player { get; set; }
 
-		public GameController(IUserInterface ui, IFileManager fileManager)
+		public GameController(IUserInterface ui, IDataStore dataStore)
 		{
 			Ui = ui;
-			FileManager = fileManager;
+			DataStore = dataStore;
 		}
 
 		public void Run()
@@ -43,7 +43,7 @@ class Program
 					result = Game.GetResult(Player.CurrentGuess);
 					Ui.WriteLine(result + "\n");
 				} while (result != _correctGuess);
-				FileManager.WriteResult(Player);
+				DataStore.WriteResult(Player);
 				ShowLeaderBoard();
 				AskPlayAgain();
 			}
@@ -67,7 +67,7 @@ class Program
 
 		public void ShowLeaderBoard()
 		{
-			var leaderBoard = new LeaderBoard(FileManager.ReadResults());
+			var leaderBoard = new LeaderBoard(DataStore.ReadResults());
 			foreach (var line in leaderBoard.Get())
 			{
 				Ui.WriteLine(line);
