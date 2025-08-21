@@ -4,39 +4,73 @@ class Program
 {
 	public static void Main(string[] args)
 	{
-
-		Game game = new Game();
 		IUserInterface ui = new ConsoleUi();
-		FileManager fileManager = new FileManager("result.txt");
-		ui.WriteLine("Enter your user name:\n");
-		Player player = new Player(ui.GetInputString());
+		IFileManager fileManager = new TextFileManager("result.txt");
+		GameController controller = new GameController(ui, fileManager);
+		controller.Run();
+	}
+	
+	public class GameController
+	{
+		private string _correctGuess = "BBBB,";
+		public Game Game { get; set; }
+		public IUserInterface Ui { get; set; }
+		public IFileManager FileManager { get; set; }
+		public Player Player { get; set; }
 
-		while (game.IsActive)
+		public GameController(IUserInterface ui, IFileManager fileManager)
 		{
-			ui.WriteLine("New game:\n");
-			game.SetNumberToGuess();
-			//comment out or remove next line to play real games!
-			ui.WriteLine("For practice, number is: " + game.NumberToGuess + "\n");
-			string result;
-			do
-			{
-				player.Guess(ui.GetInputString());
-				ui.WriteLine(player.CurrentGuess + "\n");
-				result = game.GetResult(player.CurrentGuess);
-				ui.WriteLine(result + "\n");
-			} while (result != "BBBB,");
-			fileManager.WriteResult(player);
-			var leaderBoard = new LeaderBoard(fileManager.ReadResults());
-			foreach (var line in leaderBoard.Get())
-			{
-				ui.WriteLine(line);
-			}
-			ui.WriteLine("Correct, it took " + player.NumberOfGuesses + " guesses\nContinue?");
+			Ui = ui;
+			FileManager = fileManager;
+		}
+
+		public void Run()
+		{
+			Player = SetPlayer();
+			Game = new Game();
 			
-			string answer = ui.GetInputString();
+			while (Game.IsActive)
+			{
+				Ui.WriteLine("New game:\n");
+				Game.SetNumberToGuess();
+				//comment out or remove next line to play real games!
+				Ui.WriteLine("For practice, number is: " + Game.NumberToGuess + "\n");
+				string result;
+				do
+				{
+					Player.Guess(Ui.GetInputString());
+					Ui.WriteLine(Player.CurrentGuess + "\n");
+					result = Game.GetResult(Player.CurrentGuess);
+					Ui.WriteLine(result + "\n");
+				} while (result != _correctGuess);
+				FileManager.WriteResult(Player);
+				ShowLeaderBoard();
+				AskPlayAgain();
+			}
+		}
+
+		public void AskPlayAgain()
+		{
+			Ui.WriteLine("Correct, it took " + Player.NumberOfGuesses + " guesses\nContinue?");
+			string answer = Ui.GetInputString();
 			if (answer != null && answer != "" && answer.Substring(0, 1) == "n")
 			{
-				game.IsActive = false;
+				Game.IsActive = false;
+			}
+		}
+
+		public Player SetPlayer()
+		{
+			Ui.WriteLine("Enter your user name:\n");
+			return new Player(Ui.GetInputString());
+		}
+
+		public void ShowLeaderBoard()
+		{
+			var leaderBoard = new LeaderBoard(FileManager.ReadResults());
+			foreach (var line in leaderBoard.Get())
+			{
+				Ui.WriteLine(line);
 			}
 		}
 	}
@@ -140,11 +174,19 @@ class Program
 	}
 }
 
-public class FileManager
+public interface IDataStore
+{
+	public void WriteResult(Player player);
+	public List<PlayerData> ReadResults();
+
+}
+
+public class TextFileStore : IDataStore
 {
 	public string FilePath { get; set; }
+	private string _separator = "#&#";
 
-	public FileManager(string path)
+	public TextFileStore(string path)
 	{
 		FilePath = path;
 	}
@@ -153,7 +195,7 @@ public class FileManager
 	{
 		using (StreamWriter writer = new StreamWriter(FilePath, append: true))
 		{
-			writer.WriteLine(player.Name + "#&#" + player.NumberOfGuesses);
+			writer.WriteLine(player.Name + _separator + player.NumberOfGuesses);
 		}
 	}
 
@@ -167,7 +209,7 @@ public class FileManager
 				string line;
 				while ((line = reader.ReadLine()) != null)
 				{
-					string[] nameAndGuesses = line.Split(new string[] { "#&#" }, StringSplitOptions.None);
+					string[] nameAndGuesses = line.Split(new string[] { _separator }, StringSplitOptions.None);
 					string name = nameAndGuesses[0];
 					int guesses = int.Parse(nameAndGuesses[1]);
 					PlayerData playerData = new PlayerData(name, guesses);
