@@ -7,29 +7,30 @@ class Program
 
 		Game game = new Game();
 		IUserInterface ui = new ConsoleUi();
+		FileManager fileManager = new FileManager("result.txt");
 		ui.WriteLine("Enter your user name:\n");
 		Player player = new Player(ui.GetInputString());
 
 		while (game.IsActive)
 		{
 			ui.WriteLine("New game:\n");
+			game.SetNumberToGuess();
 			//comment out or remove next line to play real games!
 			ui.WriteLine("For practice, number is: " + game.NumberToGuess + "\n");
-			player.Guess(ui.GetInputString());
-			
-			string result = game.GetResult(game.NumberToGuess, player.CurrentGuess);
-			ui.WriteLine(result + "\n");
-			while (result != "BBBB,")
+			string result;
+			do
 			{
 				player.Guess(ui.GetInputString());
 				ui.WriteLine(player.CurrentGuess + "\n");
-				result = game.GetResult(game.NumberToGuess, player.CurrentGuess);
+				result = game.GetResult(player.CurrentGuess);
 				ui.WriteLine(result + "\n");
-			}
-			FileManager fileManager = new FileManager("result.txt");
+			} while (result != "BBBB,");
 			fileManager.WriteResult(player);
-			var leaderBoard = new LeaderBoard(fileManager.ReadResults(), ui);
-			leaderBoard.Show();
+			var leaderBoard = new LeaderBoard(fileManager.ReadResults());
+			foreach (var line in leaderBoard.Get())
+			{
+				ui.WriteLine(line);
+			}
 			ui.WriteLine("Correct, it took " + player.NumberOfGuesses + " guesses\nContinue?");
 			
 			string answer = ui.GetInputString();
@@ -39,6 +40,7 @@ class Program
 			}
 		}
 	}
+
 	public interface IUserInterface
 	{
 		public string GetInputString();
@@ -73,9 +75,8 @@ class Program
 		public Game()
 		{
 			IsActive = true;
-			NumberToGuess = GetNumberToGuess();
 		}
-		public string GetNumberToGuess()
+		public void SetNumberToGuess()
 		{
 			Random randomNumberGenerator = new Random();
 			string numberToGuess = "";
@@ -88,10 +89,11 @@ class Program
 				}
 				numberToGuess += randomNumber;
 			}
-			return numberToGuess;
+
+			NumberToGuess = numberToGuess;
 		}
 		
-		public string GetResult(string numberToGuess, string playerGuess)
+		public string GetResult(string playerGuess)
 		{
 			int cows = 0, bulls = 0;
 			playerGuess += "    ";     // if player entered less than 4 chars
@@ -99,7 +101,7 @@ class Program
 			{
 				for (int j = 0; j < 4; j++)
 				{
-					if (numberToGuess[i] == playerGuess[j])
+					if (NumberToGuess[i] == playerGuess[j])
 					{
 						if (i == j)
 						{
@@ -119,20 +121,21 @@ class Program
 	public class LeaderBoard
 	{
 		public List<PlayerData> Results { get; set; }
-		public IUserInterface Ui { get; set; }
-		public LeaderBoard(List<PlayerData> results, IUserInterface ui)
+		public LeaderBoard(List<PlayerData> results)
 		{
 			Results = results;
-			Ui = ui;
 		}
-		public void Show()
+		public List<String> Get()
 		{
+			var leaderBoard = new List<String>();
 			Results.Sort((p1, p2) => p1.Average().CompareTo(p2.Average()));
-			Ui.WriteLine("Player   games average");
+			leaderBoard.Add("Player   games average");
 			foreach (PlayerData player in Results)
 			{
-				Console.WriteLine(string.Format("{0,-9}{1,5:D}{2,9:F2}", player.Name, player.TotalGames, player.Average()));
+				leaderBoard.Add(string.Format("{0,-9}{1,5:D}{2,9:F2}", player.Name, player.TotalGames, player.Average()));
 			}
+
+			return leaderBoard;
 		}
 	}
 }
