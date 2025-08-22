@@ -6,7 +6,7 @@ class Program
 	{
 		IUserInterface ui = new ConsoleUi();
 		IDataStore dataStore = new TextFileStore("result.txt");
-		GameController controller = new GameController(ui, dataStore);
+		GameController controller = new GameController(ui, dataStore);	
 		controller.Run();
 	}
 	
@@ -14,8 +14,8 @@ class Program
 	{
 		private string _correctGuess = "BBBB,";
 		public Game Game { get; set; }
-		public IUserInterface Ui { get; set; }
-		public IDataStore DataStore { get; set; }
+		public IUserInterface Ui { get;  }
+		public IDataStore DataStore { get;  }
 		public Player Player { get; set; }
 
 		public GameController(IUserInterface ui, IDataStore dataStore)
@@ -43,7 +43,7 @@ class Program
 					result = Game.GetResult(Player.CurrentGuess);
 					Ui.WriteLine(result + "\n");
 				} while (result != _correctGuess);
-				DataStore.WriteResult(Player);
+				DataStore.Save(Player);
 				ShowLeaderBoard();
 				AskPlayAgain();
 			}
@@ -53,7 +53,7 @@ class Program
 		{
 			Ui.WriteLine("Correct, it took " + Player.NumberOfGuesses + " guesses\nContinue?");
 			string answer = Ui.GetInputString();
-			if (answer != null && answer != "" && answer.Substring(0, 1) == "n")
+			if (answer != "" && answer.Substring(0, 1) == "n")
 			{
 				Game.IsActive = false;
 			}
@@ -67,7 +67,7 @@ class Program
 
 		public void ShowLeaderBoard()
 		{
-			var leaderBoard = new LeaderBoard(DataStore.ReadResults());
+			var leaderBoard = new LeaderBoard(DataStore.Read());
 			foreach (var line in leaderBoard.Get())
 			{
 				Ui.WriteLine(line);
@@ -154,7 +154,7 @@ class Program
 
 	public class LeaderBoard
 	{
-		public List<PlayerData> Results { get; set; }
+		public List<PlayerData> Results { get;  }
 		public LeaderBoard(List<PlayerData> results)
 		{
 			Results = results;
@@ -176,30 +176,28 @@ class Program
 
 public interface IDataStore
 {
-	public void WriteResult(Player player);
-	public List<PlayerData> ReadResults();
+	public void Save(Player player);
+	public List<PlayerData> Read();
 
 }
 
 public class TextFileStore : IDataStore
 {
 	public string FilePath { get; set; }
-	private string _separator = "#&#";
+	private const string _separator = "#&#";
 
 	public TextFileStore(string path)
 	{
 		FilePath = path;
 	}
 
-	public void WriteResult(Player player)
+	public void Save(Player player)
 	{
-		using (StreamWriter writer = new StreamWriter(FilePath, append: true))
-		{
-			writer.WriteLine(player.Name + _separator + player.NumberOfGuesses);
-		}
+		using StreamWriter writer = new StreamWriter(FilePath, append: true);
+		writer.WriteLine(player.Name + _separator + player.NumberOfGuesses);
 	}
 
-	public List<PlayerData> ReadResults()
+	public List<PlayerData> Read()
 	{
 		var results = new List<PlayerData>();
 		if (File.Exists(FilePath))
@@ -250,7 +248,7 @@ public class PlayerData
 {
 	public string Name { get; private set; }
     public int TotalGames { get; private set; }
-	int TotalGuesses;
+	public int TotalGuesses;
 	
  
 	public PlayerData(string name, int guesses)
