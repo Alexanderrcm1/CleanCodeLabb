@@ -6,83 +6,49 @@ class Program
 	{
 		IUserInterface ui = new ConsoleUi();
 		IDataStore dataStore = new TextFileStore("result.txt");
-		GameController controller = new GameController(ui, dataStore);	
+		IGame game = new MooGame();
+		ui.WriteLine("Enter your name: ");
+		IPlayer player = new MooGamePlayer(ui.GetInputString());
+		GameController controller = new GameController(game, player, ui, dataStore);	
 		controller.Run();
+		ILeaderBoard leaderBoard = new MooGameLeaderboard(dataStore.Read());
+		controller.ShowLeaderBoard(leaderBoard);
 	}
-	
-	public class GameController
+}
+public class GameController
 	{
-		private string _correctGuess = "BBBB,";
-		public Game Game { get; set; }
-		public IUserInterface Ui { get;  }
-		public IDataStore DataStore { get;  }
-		public Player Player { get; set; }
+		public IGame Game { get; set; }
+		public IPlayer Player { get; set; }
+		public IUserInterface Ui { get; set; }
+		public IDataStore DataStore { get; set; }
 
-		public GameController(IUserInterface ui, IDataStore dataStore)
+		public GameController(IGame game, IPlayer player, IUserInterface ui, IDataStore dataStore)
 		{
+			Game = game;
 			Ui = ui;
 			DataStore = dataStore;
+			Player = player;
 		}
 
 		public void Run()
 		{
-			Player = SetPlayer();
-			Game = new Game();
-			
-			while (Game.IsActive)
-			{
-				Ui.WriteLine("New game:\n");
-				Game.SetNumberToGuess();
-				//comment out or remove next line to play real games!
-				Ui.WriteLine("For practice, number is: " + Game.NumberToGuess + "\n");
-				string result;
-				do
-				{
-					Player.Guess(Ui.GetInputString());
-					Ui.WriteLine(Player.CurrentGuess + "\n");
-					result = Game.GetResult(Player.CurrentGuess);
-					Ui.WriteLine(result + "\n");
-				} while (result != _correctGuess);
-				DataStore.Save(Player);
-				ShowLeaderBoard();
-				AskPlayAgain();
-			}
+			Game.Start(Player, Ui, DataStore);
 		}
 
-		public void AskPlayAgain()
+		public void ShowLeaderBoard(ILeaderBoard leaderBoard)
 		{
-			Ui.WriteLine("Correct, it took " + Player.NumberOfGuesses + " guesses\nContinue?");
-			string answer = Ui.GetInputString();
-			if (answer != "" && answer.Substring(0, 1) == "n")
-			{
-				Game.IsActive = false;
-			}
-		}
-
-		public Player SetPlayer()
-		{
-			Ui.WriteLine("Enter your user name:\n");
-			return new Player(Ui.GetInputString());
-		}
-
-		public void ShowLeaderBoard()
-		{
-			var leaderBoard = new LeaderBoard(DataStore.Read());
-			foreach (var line in leaderBoard.Get())
-			{
-				Ui.WriteLine(line);
-			}
+			leaderBoard.ShowLeaderBoard();
 		}
 	}
 
-	public interface IUserInterface
+public interface IUserInterface
 	{
 		public string GetInputString();
 		public void WriteLine(string message);
 		public double GetInputNumber();
 	}
 
-	public class ConsoleUi : IUserInterface
+public class ConsoleUi : IUserInterface
 	{
 		public string GetInputString() => Console.ReadLine() ?? "";
 		public void WriteLine(string message) => Console.WriteLine(message);
@@ -101,83 +67,184 @@ class Program
 		}
 	}
 
-	public class Game
+public interface IGame
+{
+	public string Name { get; set; }
+	public bool IsActive { get; set; }
+	public void Start(IPlayer player, IUserInterface ui, IDataStore dataStore);
+	public void End();
+	public void AskPlayAgain(IUserInterface ui);
+
+
+}
+
+public class MooGame : IGame
+{
+	public string Name { get; set; } = "Moo Game";
+	private string _correctGuess = "BBBB,";
+	public bool IsActive { get; set; }
+	public string NumberToGuess { get; set; }
+
+	public MooGame()
 	{
-		public bool IsActive { get; set; }
-		public string NumberToGuess { get; private set; }
+		IsActive = true;
+	}
 
-		public Game()
+	public void Start(IPlayer player, IUserInterface ui, IDataStore dataStore)
+	{
+		var mooPlayer = (MooGamePlayer)player;
+		while (IsActive)
 		{
-			IsActive = true;
-		}
-		public void SetNumberToGuess()
-		{
-			Random randomNumberGenerator = new Random();
-			string numberToGuess = "";
-			for (int i = 0; i < 4; i++)
+			string randomNumber = GetRandomNumber();
+			ui.WriteLine("New game:\n");
+			SetNumberToGuess(randomNumber);
+			//comment out or remove next line to play real games!
+			ui.WriteLine("For practice, number is: " + NumberToGuess + "\n");
+			string result;
+			do
 			{
-				string randomNumber = Convert.ToString(randomNumberGenerator.Next(10));
-				while (numberToGuess.Contains(randomNumber))
-				{
-					randomNumber = Convert.ToString(randomNumberGenerator.Next(10));
-				}
-				numberToGuess += randomNumber;
-			}
-
-			NumberToGuess = numberToGuess;
+				mooPlayer.Guess(ui.GetInputString());
+				ui.WriteLine(mooPlayer.CurrentGuess + "\n");
+				result = GetResult(mooPlayer.CurrentGuess);
+				ui.WriteLine(result + "\n");
+			} while (result != _correctGuess);
+			ui.WriteLine("Correct, it took " + player.TotalGuesses + " guesses");
+			dataStore.Save(player);
+			AskPlayAgain(ui);
 		}
-		
-		public string GetResult(string playerGuess)
+	}
+	
+	public void AskPlayAgain(IUserInterface ui)
+	{
+		ui.WriteLine("Play Again?");
+		string answer = ui.GetInputString();
+		if (answer != "" && answer.Substring(0, 1) == "n")
 		{
-			int cows = 0, bulls = 0;
-			playerGuess += "    ";     // if player entered less than 4 chars
-			for (int i = 0; i < 4; i++)
-			{
-				for (int j = 0; j < 4; j++)
-				{
-					if (NumberToGuess[i] == playerGuess[j])
-					{
-						if (i == j)
-						{
-							bulls++;
-						}
-						else
-						{
-							cows++;
-						}
-					}
-				}
-			}
-			return "BBBB".Substring(0, bulls) + "," + "CCCC".Substring(0, cows);
+			End();
 		}
 	}
 
-	public class LeaderBoard
+	public void End()
 	{
-		public List<PlayerData> Results { get;  }
-		public LeaderBoard(List<PlayerData> results)
-		{
-			Results = results;
-		}
-		public List<String> Get()
-		{
-			var leaderBoard = new List<String>();
-			Results.Sort((p1, p2) => p1.Average().CompareTo(p2.Average()));
-			leaderBoard.Add("Player   games average");
-			foreach (PlayerData player in Results)
-			{
-				leaderBoard.Add(string.Format("{0,-9}{1,5:D}{2,9:F2}", player.Name, player.TotalGames, player.Average()));
-			}
+		IsActive = false;
+	}
 
-			return leaderBoard;
+	public void SetNumberToGuess(string number)
+	{
+		NumberToGuess = number;
+	}
+
+	public string GetRandomNumber()
+	{
+		Random randomNumberGenerator = new Random();
+		string numberToGuess = "";
+		string randomNumber = "";
+		for (int i = 0; i < 4; i++)
+		{
+			do
+			{
+				randomNumber = Convert.ToString(randomNumberGenerator.Next(10));
+			} while (numberToGuess.Contains(randomNumber));
+			numberToGuess += randomNumber;
+			
+		}
+		return numberToGuess;
+	}
+	
+	public string GetResult(string playerGuess)
+	{
+		int cows = 0, bulls = 0;
+		playerGuess += "    ";     // if player entered less than 4 chars
+		for (int i = 0; i < 4; i++)
+		{
+			for (int j = 0; j < 4; j++)
+			{
+				if (NumberToGuess[i] == playerGuess[j])
+				{
+					if (i == j)
+					{
+						bulls++;
+					}
+					else
+					{
+						cows++;
+					}
+				}
+			}
+		}
+		return "BBBB".Substring(0, bulls) + "," + "CCCC".Substring(0, cows);
+	}
+	
+}
+
+public interface ILeaderBoard
+{
+	public List<String> GetLeaderboard();
+	public void ShowLeaderBoard();
+}
+
+public class MooGameLeaderboard : ILeaderBoard
+{
+	public List<string> Stats { get; set; }
+	public const string _separator = "#&#";
+
+	public MooGameLeaderboard(List<string> stats)
+	{
+		Stats = stats;
+	}
+	public List<String> GetLeaderboard()
+	{
+		var players = new List<MooGamePlayer>();
+
+		foreach (var stat in Stats)
+		{
+			string[] nameAndGuess = stat.Split(_separator);
+			string name = nameAndGuess[0];
+			int guesses = int.Parse(nameAndGuess[1]);
+			
+			var existing = players.FirstOrDefault(p => p.Name == name);
+			if (existing == null)
+			{
+				players.Add(new MooGamePlayer(name) {TotalGuesses = guesses, TotalGames = 1});
+			}
+			else
+			{
+				existing.UpdateStats(guesses);
+			}
+		}
+		
+		players.Sort((p1, p2) => p1.AverageGuesses().CompareTo(p2.AverageGuesses()));
+
+		// Build printable leaderboard
+		var leaderBoard = new List<string>();
+		leaderBoard.Add("Player     Games   Average");
+		foreach (var player in players)
+		{
+			leaderBoard.Add(string.Format("{0,-9}{1,5}{2,9:F2}",
+				player.Name, player.TotalGames, player.AverageGuesses()));
+		}
+
+		return leaderBoard;
+	}
+
+	public void SortByAverage(List<MooGamePlayer> players)
+	{
+		players.Sort((p1, p2) => p1.AverageGuesses().CompareTo(p2.AverageGuesses()));
+	}
+
+	public void ShowLeaderBoard()
+	{
+		foreach (var line in GetLeaderboard())
+		{
+			Console.WriteLine(line);
 		}
 	}
 }
 
 public interface IDataStore
 {
-	public void Save(Player player);
-	public List<PlayerData> Read();
+	public void Save(IPlayer player);
+	public List<String> Read();
 
 }
 
@@ -191,15 +258,15 @@ public class TextFileStore : IDataStore
 		FilePath = path;
 	}
 
-	public void Save(Player player)
+	public void Save(IPlayer player)
 	{
 		using StreamWriter writer = new StreamWriter(FilePath, append: true);
-		writer.WriteLine(player.Name + _separator + player.NumberOfGuesses);
+		writer.WriteLine(player.Name + _separator + player.TotalGuesses);
 	}
 
-	public List<PlayerData> Read()
+	public List<String> Read()
 	{
-		var results = new List<PlayerData>();
+		var results= new List<String>();
 		if (File.Exists(FilePath))
 		{
 			using (var reader = new StreamReader(FilePath))
@@ -207,77 +274,59 @@ public class TextFileStore : IDataStore
 				string line;
 				while ((line = reader.ReadLine()) != null)
 				{
-					string[] nameAndGuesses = line.Split(new string[] { _separator }, StringSplitOptions.None);
-					string name = nameAndGuesses[0];
-					int guesses = int.Parse(nameAndGuesses[1]);
-					PlayerData playerData = new PlayerData(name, guesses);
-					int position = results.IndexOf(playerData);
-					if (position < 0)
-					{
-						results.Add(playerData);
-					}
-					else
-					{
-						results[position].Update(guesses);
-					}
+					results.Add(line);
 				}
 			}	
 		}
 		return results;
 	}
 }
-public class Player
-{
-	public string Name { get; private set; }
-	public string CurrentGuess { get; set; }
-	public int NumberOfGuesses { get; set; }
 
-	public Player(string name)
+public interface IPlayer
+{
+	public string Name { get; set; }
+	public int TotalGuesses { get; set; }
+}
+
+public class MooGamePlayer : IPlayer
+{
+	public string Name { get; set; }
+	public int TotalGames { get; set; }
+	public int TotalGuesses { get; set; }
+	public string CurrentGuess { get; set; }
+
+	public MooGamePlayer(string name)
 	{
 		Name = name;
-		NumberOfGuesses = 0;
+		TotalGames = 1;
 	}
 
 	public void Guess(string guess)
 	{
 		CurrentGuess = guess;
-		NumberOfGuesses++;
+		TotalGuesses++;
 	}
-}
-public class PlayerData
-{
-	public string Name { get; private set; }
-    public int TotalGames { get; private set; }
-	public int TotalGuesses;
 	
- 
-	public PlayerData(string name, int guesses)
-	{
-		this.Name = name;
-		TotalGames = 1;
-		TotalGuesses = guesses;
-	}
-
-	public void Update(int guesses)
+	
+	public void UpdateStats(int guesses)
 	{
 		TotalGuesses += guesses;
 		TotalGames++;
 	}
 
-	public double Average()
+	public double AverageGuesses()
 	{
 		return (double)TotalGuesses / TotalGames;
 	}
-
 	
-    public override bool Equals(Object p)
+	public override bool Equals(Object p)
 	{
-		return Name.Equals(((PlayerData)p).Name);
+		return Name.Equals(((MooGamePlayer)p).Name);
 	}
 
 	
-    public override int GetHashCode()
-    {
+	public override int GetHashCode()
+	{
 		return Name.GetHashCode();
 	}
 }
