@@ -37,7 +37,12 @@ public class GameController
 
 		public void ShowLeaderBoard(ILeaderBoard leaderBoard)
 		{
-			leaderBoard.ShowLeaderBoard();
+			var board = leaderBoard.GetLeaderboard();
+			foreach (var player in board)
+			{
+				Ui.WriteLine(player);
+			}
+			
 		}
 	}
 
@@ -116,11 +121,20 @@ public class MooGame : IGame
 	
 	public void AskPlayAgain(IUserInterface ui)
 	{
-		ui.WriteLine("Play Again?");
-		string answer = ui.GetInputString();
-		if (answer != "" && answer.Substring(0, 1) == "n")
+		while (true)
 		{
-			End();
+			ui.WriteLine($" Play Again? (Y/N):");
+			string answer = ui.GetInputString().Trim().ToLower();
+			if (answer == "y" || answer == "yes")
+			{
+				return;
+			}
+			if (answer == "n" || answer == "no")
+			{
+				End();
+				return;
+			}
+			ui.WriteLine("Invalid input. Try again.");
 		}
 	}
 
@@ -180,7 +194,6 @@ public class MooGame : IGame
 public interface ILeaderBoard
 {
 	public List<String> GetLeaderboard();
-	public void ShowLeaderBoard();
 }
 
 public class MooGameLeaderboard : ILeaderBoard
@@ -238,16 +251,6 @@ public class MooGameLeaderboard : ILeaderBoard
 		}
 
 		return leaderBoard;
-	}
-	
-	
-
-	public void ShowLeaderBoard()
-	{
-		foreach (var line in GetLeaderboard())
-		{
-			Console.WriteLine(line);
-		}
 	}
 }
 
