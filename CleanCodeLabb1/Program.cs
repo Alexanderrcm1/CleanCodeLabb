@@ -138,7 +138,7 @@ public class MooGame : IGame
 	{
 		Random randomNumberGenerator = new Random();
 		string numberToGuess = "";
-		string randomNumber = "";
+		string randomNumber;
 		for (int i = 0; i < 4; i++)
 		{
 			do
@@ -194,6 +194,13 @@ public class MooGameLeaderboard : ILeaderBoard
 	}
 	public List<String> GetLeaderboard()
 	{
+		var players = BuildPlayersFromStats();
+		SortPlayersByAverageGuesses(players);
+		return BuildLeaderboard(players);
+	}
+
+	public List<MooGamePlayer> BuildPlayersFromStats()
+	{
 		var players = new List<MooGamePlayer>();
 
 		foreach (var stat in Stats)
@@ -212,25 +219,28 @@ public class MooGameLeaderboard : ILeaderBoard
 				existing.UpdateStats(guesses);
 			}
 		}
-		
-		players.Sort((p1, p2) => p1.AverageGuesses().CompareTo(p2.AverageGuesses()));
 
-		// Build printable leaderboard
+		return players;
+	}
+
+	public void SortPlayersByAverageGuesses(List<MooGamePlayer> players)
+	{
+		players.Sort((p1, p2) => p1.AverageGuesses().CompareTo(p2.AverageGuesses()));
+	}
+
+	public List<String> BuildLeaderboard(List<MooGamePlayer> players)
+	{
 		var leaderBoard = new List<string>();
-		leaderBoard.Add("Player     Games   Average");
+		leaderBoard.Add($"{ "Player",-9}{ "Games",5}{ "Average",9}");
 		foreach (var player in players)
 		{
-			leaderBoard.Add(string.Format("{0,-9}{1,5}{2,9:F2}",
-				player.Name, player.TotalGames, player.AverageGuesses()));
+			leaderBoard.Add($"{player.Name,-9}{player.TotalGames,5}{player.AverageGuesses(),9:F2}");
 		}
 
 		return leaderBoard;
 	}
-
-	public void SortByAverage(List<MooGamePlayer> players)
-	{
-		players.Sort((p1, p2) => p1.AverageGuesses().CompareTo(p2.AverageGuesses()));
-	}
+	
+	
 
 	public void ShowLeaderBoard()
 	{
