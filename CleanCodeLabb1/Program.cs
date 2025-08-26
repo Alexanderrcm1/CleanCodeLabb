@@ -78,7 +78,7 @@ public interface IGame
 	public bool IsActive { get; set; }
 	public void Start(IPlayer player, IUserInterface ui, IDataStore dataStore);
 	public void End();
-	public void AskPlayAgain(IUserInterface ui);
+	public void AskPlayAgain(IUserInterface ui, IPlayer player);
 
 
 }
@@ -115,11 +115,11 @@ public class MooGame : IGame
 			} while (result != _correctGuess);
 			ui.WriteLine("Correct, it took " + player.TotalGuesses + " guesses");
 			dataStore.Save(player);
-			AskPlayAgain(ui);
+			AskPlayAgain(ui, player);
 		}
 	}
 	
-	public void AskPlayAgain(IUserInterface ui)
+	public void AskPlayAgain(IUserInterface ui, IPlayer player)
 	{
 		while (true)
 		{
@@ -127,6 +127,7 @@ public class MooGame : IGame
 			string answer = ui.GetInputString().Trim().ToLower();
 			if (answer == "y" || answer == "yes")
 			{
+				ResetTotalGuesses(player);
 				return;
 			}
 			if (answer == "n" || answer == "no")
@@ -187,6 +188,11 @@ public class MooGame : IGame
 			}
 		}
 		return "BBBB".Substring(0, bulls) + "," + "CCCC".Substring(0, cows);
+	}
+
+	public void ResetTotalGuesses(IPlayer player)
+	{
+		player.TotalGuesses = 0;
 	}
 	
 }
