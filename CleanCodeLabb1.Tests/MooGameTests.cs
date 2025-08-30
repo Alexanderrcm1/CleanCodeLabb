@@ -4,6 +4,6 @@ public class MooGameTests
 {
     public void ResetTotalGuesses_ShouldSetTotalGuessesToZero()
     {
-
+        
     }
 }

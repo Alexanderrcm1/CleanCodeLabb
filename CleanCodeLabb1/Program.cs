@@ -86,7 +86,7 @@ public interface IGame
 public class MooGame : IGame
 {
 	public string Name { get; set; } = "Moo Game";
-	private string _correctGuess = "BBBB,";
+	private const string CorrectResult = "BBBB,";
 	public bool IsActive { get; set; }
 	public string NumberToGuess { get; set; }
 
@@ -112,7 +112,7 @@ public class MooGame : IGame
 				ui.WriteLine(mooPlayer.CurrentGuess + "\n");
 				result = GetResult(mooPlayer.CurrentGuess);
 				ui.WriteLine(result + "\n");
-			} while (result != _correctGuess);
+			} while (result != CorrectResult);
 			ui.WriteLine("Correct, it took " + player.TotalGuesses + " guesses");
 			dataStore.Save(player);
 			AskPlayAgain(ui, player);
