@@ -100,23 +100,29 @@ public class MooGame : IGame
 		var mooPlayer = (MooGamePlayer)player;
 		while (IsActive)
 		{
-			string randomNumber = GetRandomNumber();
-			ui.WriteLine("New game:\n");
-			SetNumberToGuess(randomNumber);
-			//comment out or remove next line to play real games!
-			ui.WriteLine("For practice, number is: " + NumberToGuess + "\n");
-			string result;
-			do
-			{
-				mooPlayer.Guess(ui.GetInputString());
-				ui.WriteLine(mooPlayer.CurrentGuess + "\n");
-				result = GetResult(mooPlayer.CurrentGuess);
-				ui.WriteLine(result + "\n");
-			} while (result != CorrectResult);
-			ui.WriteLine("Correct, it took " + player.TotalGuesses + " guesses");
-			dataStore.Save(player);
+			PlayRound(mooPlayer, ui, dataStore);
 			AskPlayAgain(ui, player);
 		}
+	}
+
+	public void PlayRound(MooGamePlayer player, IUserInterface ui, IDataStore dataStore)
+	{
+		string randomNumber = GetRandomNumber();
+		SetNumberToGuess(randomNumber);
+		
+		ui.WriteLine("New game:\n");
+		//comment out or remove next line to play real games!
+		ui.WriteLine("For practice, number is: " + NumberToGuess + "\n");
+		string result;
+		do
+		{
+			player.Guess(ui.GetInputString());
+			ui.WriteLine(player.CurrentGuess + "\n");
+			result = GetResult(player.CurrentGuess);
+			ui.WriteLine(result + "\n");
+		} while (result != CorrectResult);
+		ui.WriteLine("Correct, it took " + player.TotalGuesses + " guesses");
+		dataStore.Save(player);
 	}
 	
 	public void AskPlayAgain(IUserInterface ui, IPlayer player)
