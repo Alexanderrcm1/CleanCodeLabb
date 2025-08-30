@@ -73,6 +73,7 @@ public class MooGame : IGame
 {
 	public string Name { get; set; } = "Moo Game";
 	private const string CorrectResult = "BBBB,";
+	private const int MaxCharacters = 4;
 	public bool IsActive { get; set; }
 	public string NumberToGuess { get; set; }
 
@@ -102,13 +103,30 @@ public class MooGame : IGame
 		string result;
 		do
 		{
-			player.Guess(ui.GetInputString());
+			string guess = CheckGuess(ui);
+			player.Guess(guess);
+			
 			ui.WriteLine(player.CurrentGuess + "\n");
 			result = GetResult(player.CurrentGuess);
 			ui.WriteLine(result + "\n");
 		} while (result != CorrectResult);
 		ui.WriteLine("Correct, it took " + player.TotalGuesses + " guesses");
 		dataStore.Save(player);
+	}
+
+	public string CheckGuess(IUserInterface ui)
+	{
+		string input;
+		do
+		{
+			input = ui.GetInputString();
+			if (input.Length > MaxCharacters)
+			{
+				ui.WriteLine("Max characters in guess is 4. Try Again");
+			}
+		} while (input.Length > MaxCharacters);
+
+		return input;
 	}
 	
 	public void AskPlayAgain(IUserInterface ui, IPlayer player)
