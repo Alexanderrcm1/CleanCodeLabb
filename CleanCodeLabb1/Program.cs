@@ -347,15 +347,4 @@ public class MooGamePlayer : IPlayer
 	{
 		return (double)TotalGuesses / TotalGames;
 	}
-	
-	public override bool Equals(Object p)
-	{
-		return Name.Equals(((MooGamePlayer)p).Name);
-	}
-
-	
-	public override int GetHashCode()
-	{
-		return Name.GetHashCode();
-	}
 }
