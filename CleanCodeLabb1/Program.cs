@@ -73,7 +73,7 @@ public class MooGame : IGame
 {
 	public string Name { get; set; } = "Moo Game";
 	private const string CorrectResult = "BBBB,";
-	private const int MaxCharacters = 4;
+	public const int MaxCharacters = 4;
 	public bool IsActive { get; set; }
 	public string NumberToGuess { get; set; }
 
