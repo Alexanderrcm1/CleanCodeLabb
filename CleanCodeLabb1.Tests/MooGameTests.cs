@@ -117,6 +117,55 @@ public class MooGameTests
         //Assert
         Assert.Equal(expected, actual);
     }
+
+    [Fact]
+    public void AskPlayAgain_WhenAnswerIsYes_ShouldResetGuesses()
+    {
+        //Arrange
+        var game = new MooGame();
+        var player = new MooGamePlayer("Alex") {TotalGuesses = 5};
+        var ui = new FakeUserInterface(new Queue<string>(new[] {"y"}));
+        var expected = 0;
+        
+        //Act
+        game.AskPlayAgain(ui, player);
+        var actual = player.TotalGuesses;
+        
+        //Assert
+        Assert.Equal(expected, actual);
+    }
+
+     [Fact]
+    public void AskPlayAgain_WhenAnswerIsNo_ShouldEndGame()
+    {
+        //Arrange
+        var game = new MooGame();
+        var player = new MooGamePlayer("Alex") {TotalGuesses = 5};
+        var ui = new FakeUserInterface(new Queue<string>(new[] {"n"}));
+        
+        //Act
+        game.AskPlayAgain(ui, player);
+        
+        //Assert
+        Assert.False(game.IsActive);
+    }
+
+    [Fact]
+    public void AskPlayAgain_WhenFirstAnswerInvalid_ShouldEndGameAndStoreInvalidMessage()
+    {
+        //Arrange
+        var game = new MooGame();
+        var player = new MooGamePlayer("Alex") {TotalGuesses = 5};
+        var ui = new FakeUserInterface(new Queue<string>(new[] {"aaaaa", "n"}));
+        var message = "Invalid input. Try again.";
+        
+        //Act
+        game.AskPlayAgain(ui, player);
+
+        //Assert
+        Assert.Contains(message, ui.Outputs);
+        Assert.False(game.IsActive);
+    }
 }
 
 public class FakeUserInterface : IUserInterface
