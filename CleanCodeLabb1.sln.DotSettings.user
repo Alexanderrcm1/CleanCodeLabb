@@ -23,6 +23,8 @@
       &lt;TestId&gt;xUnit::F00617A1-ACD5-4216-A43F-59A9A6D09B36::net9.0::CleanCodeLabb1.Tests.MooGameTests.CheckGuess_ValidInput_ShouldReturnInput&lt;/TestId&gt;&#xD;
       &lt;TestId&gt;xUnit::F00617A1-ACD5-4216-A43F-59A9A6D09B36::net9.0::CleanCodeLabb1.Tests.MooGameTests.CheckGuess_WhenInputValid_ShouldReturnInput&lt;/TestId&gt;&#xD;
       &lt;TestId&gt;xUnit::F00617A1-ACD5-4216-A43F-59A9A6D09B36::net9.0::CleanCodeLabb1.Tests.MooGameTests.CheckGuess_WhenInputNotValid_ShouldReturnValidAfterFirstTry&lt;/TestId&gt;&#xD;
+      &lt;TestId&gt;xUnit::F00617A1-ACD5-4216-A43F-59A9A6D09B36::net9.0::CleanCodeLabb1.Tests.MooGameTests.GetRandomNumber_ShouldReturnFourCharacters&lt;/TestId&gt;&#xD;
+      &lt;TestId&gt;xUnit::F00617A1-ACD5-4216-A43F-59A9A6D09B36::net9.0::CleanCodeLabb1.Tests.MooGameTests.GetRandomNumber_ShouldNotContainDuplicates&lt;/TestId&gt;&#xD;
     &lt;/TestAncestor&gt;&#xD;
   &lt;/Or&gt;&#xD;
 &lt;/SessionState&gt;</s:String></wpf:ResourceDictionary>

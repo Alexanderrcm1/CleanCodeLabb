@@ -58,7 +58,7 @@ public class MooGameTests
     [Theory]
     [InlineData("12345", "1234", "1234")]
     [InlineData("1122334", "0000", "0000")]
-    public void CheckGuess_WhenInputNotValid_ShouldReturnValidAfterFirstTry(string firstTry, string secondTry, string expected)
+    public void CheckGuess_WhenInputNotValid_ShouldReturnInputAfterFirstTry(string firstTry, string secondTry, string expected)
     {
         //Arrange
         var fakeUi = new FakeUserInterface(new Queue<string>(new[] { firstTry, secondTry }));
@@ -70,18 +70,47 @@ public class MooGameTests
         //Assert
         Assert.Equal(expected, actual);
     }
-    
-    public class FakeUserInterface : IUserInterface
-    {
-        private Queue<string> _inputs;
-        public List<string> Outputs = new();
 
-        public FakeUserInterface(Queue<string> inputs)
-        {
-            _inputs = inputs;
-        }
-        public string GetInputString() => _inputs.Dequeue();
+    [Fact]
+    public void GetRandomNumber_ShouldReturnFourCharacters()
+    {
+        //Arrange
+        var game = new MooGame();
+        var expected = 4;
         
-        public void WriteLine(string message) => Outputs.Add(message);
+        //Act
+        var actual = game.GetRandomNumber();
+        
+        //Assert
+        Assert.Equal(expected, actual.Length);
     }
+
+    [Fact]
+    public void GetRandomNumber_ShouldNotContainDuplicates()
+    {
+        //Arrange
+        var game = new MooGame();
+        var expected = 4;
+        
+        //Act
+        var result = game.GetRandomNumber();
+        var actual = result.Distinct().Count();
+        
+        //Assert
+        Assert.Equal(expected, actual);
+    }
+}
+
+public class FakeUserInterface : IUserInterface
+{
+    private Queue<string> _inputs;
+    public List<string> Outputs = new();
+
+    public FakeUserInterface(Queue<string> inputs)
+    {
+        _inputs = inputs;
+    }
+    public string GetInputString() => _inputs.Dequeue();
+        
+    public void WriteLine(string message) => Outputs.Add(message);
 }
