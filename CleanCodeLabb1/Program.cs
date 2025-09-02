@@ -94,8 +94,11 @@ public class MooGame : IGame
 
 	public void PlayRound(MooGamePlayer player, IUserInterface ui, IDataStore dataStore)
 	{
-		string randomNumber = GetRandomNumber();
-		SetNumberToGuess(randomNumber);
+		if (string.IsNullOrEmpty(NumberToGuess))
+		{
+			string randomNumber = GetRandomNumber();
+			SetNumberToGuess(randomNumber);	
+		}
 		
 		ui.WriteLine("New game:\n");
 		//comment out or remove next line to play real games!

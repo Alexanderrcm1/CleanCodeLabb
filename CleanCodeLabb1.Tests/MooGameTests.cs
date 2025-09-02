@@ -166,6 +166,44 @@ public class MooGameTests
         Assert.Contains(message, ui.Outputs);
         Assert.False(game.IsActive);
     }
+
+    [Fact]
+    public void PlayRound_WhenFirstGuessIsRight_ShouldSaveResult()
+    {
+        //Arrange
+        var game = new MooGame();
+        var ui = new FakeUserInterface(new Queue<string>(new[] { "1234" }));
+        var dataStore = new FakeDataStore();
+        var player = new MooGamePlayer("Alex");
+        game.SetNumberToGuess("1234");
+        var expected = "Alex#&#1";
+
+        //Act
+        game.PlayRound(player, ui, dataStore);
+        var actual = dataStore.Read();
+
+        //Assert
+        Assert.Contains(expected, actual);
+    }
+    
+    [Fact]
+    public void PlayRound_WhenThirdGuessIsRight_ShouldSaveResult()
+    {
+        //Arrange
+        var game = new MooGame();
+        var ui = new FakeUserInterface(new Queue<string>(new[] { "1111", "1003", "1234" }));
+        var dataStore = new FakeDataStore();
+        var player = new MooGamePlayer("Alex");
+        game.SetNumberToGuess("1234");
+        var expected = "Alex#&#3";
+
+        //Act
+        game.PlayRound(player, ui, dataStore);
+        var actual = dataStore.Read();
+
+        //Assert
+        Assert.Contains(expected, actual);
+    }
 }
 
 public class FakeUserInterface : IUserInterface

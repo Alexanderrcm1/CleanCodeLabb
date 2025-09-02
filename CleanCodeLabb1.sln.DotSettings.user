@@ -30,6 +30,8 @@
       &lt;TestId&gt;xUnit::F00617A1-ACD5-4216-A43F-59A9A6D09B36::net9.0::CleanCodeLabb1.Tests.MooGameTests.AskPlayAgain_WhenAnswerIsYes_ShouldResetGuesses&lt;/TestId&gt;&#xD;
       &lt;TestId&gt;xUnit::F00617A1-ACD5-4216-A43F-59A9A6D09B36::net9.0::CleanCodeLabb1.Tests.MooGameTests.AskPlayAgain_WhenAnswerIsNo_ShouldEndGame&lt;/TestId&gt;&#xD;
       &lt;TestId&gt;xUnit::F00617A1-ACD5-4216-A43F-59A9A6D09B36::net9.0::CleanCodeLabb1.Tests.MooGameTests.AskPlayAgain_WhenFirstAnswerInvalid_ShouldEndGameAndStoreInvalidMessage&lt;/TestId&gt;&#xD;
+      &lt;TestId&gt;xUnit::F00617A1-ACD5-4216-A43F-59A9A6D09B36::net9.0::CleanCodeLabb1.Tests.MooGameTests.PlayRound_ShouldSaveResult&lt;/TestId&gt;&#xD;
+      &lt;TestId&gt;xUnit::F00617A1-ACD5-4216-A43F-59A9A6D09B36::net9.0::CleanCodeLabb1.Tests.MooGameTests.PlayRound_WhenThirdGuessIsRight_ShouldSaveResult&lt;/TestId&gt;&#xD;
     &lt;/TestAncestor&gt;&#xD;
   &lt;/Or&gt;&#xD;
 &lt;/SessionState&gt;</s:String></wpf:ResourceDictionary>
