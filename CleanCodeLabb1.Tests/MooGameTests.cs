@@ -114,7 +114,7 @@ public class MooGameTests
         //Act
         var actual = game.GetResult(playerGuess);
         
-        //
+        //Assert
         Assert.Equal(expected, actual);
     }
 }
