@@ -99,6 +99,24 @@ public class MooGameTests
         //Assert
         Assert.Equal(expected, actual);
     }
+
+    [Theory]
+    [InlineData("1234", "1234", "BBBB,")]
+    [InlineData("1234", "4321", ",CCCC")]
+    [InlineData("1234", "5678", ",")]
+    [InlineData("1234", "1", "B,")]
+    public void GetResult_ShouldReturnCorrectResult(string numberToGuess, string playerGuess, string expected)
+    {
+        //Arrange
+        var game = new MooGame();
+        game.NumberToGuess = numberToGuess;
+        
+        //Act
+        var actual = game.GetResult(playerGuess);
+        
+        //
+        Assert.Equal(expected, actual);
+    }
 }
 
 public class FakeUserInterface : IUserInterface
@@ -113,4 +131,20 @@ public class FakeUserInterface : IUserInterface
     public string GetInputString() => _inputs.Dequeue();
         
     public void WriteLine(string message) => Outputs.Add(message);
+}
+
+public class FakeDataStore : IDataStore
+{
+    private const string _separator = "#&#";
+    public List<String> Inputs { get; } = new();
+
+    public void Save(IPlayer player)
+    {
+        Inputs.Add(player.Name + _separator + player.TotalGuesses);
+    }
+
+    public List<String> Read()
+    {
+        return Inputs;
+    }
 }
