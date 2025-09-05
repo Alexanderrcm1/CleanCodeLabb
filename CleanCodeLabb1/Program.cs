@@ -10,7 +10,7 @@ class Program
 		ui.WriteLine("Enter your name: ");
 		IPlayer player = new MooGamePlayer(ui.GetInputString());
 		GameController controller = new GameController(game, player, ui, dataStore);	
-		controller.Run();
+		controller.RunGame();
 		ILeaderBoard leaderBoard = new MooGameLeaderboard(dataStore.Read());
 		controller.ShowLeaderBoard(leaderBoard);
 	}
@@ -30,7 +30,7 @@ public class GameController
 			Player = player;
 		}
 
-		public void Run()
+		public void RunGame()
 		{
 			Game.Start(Player, Ui, DataStore);
 		}
