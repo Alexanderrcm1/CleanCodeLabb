@@ -5,33 +5,11 @@
 	<s:String x:Key="/Default/CodeInspection/ExcludedFiles/FilesAndFoldersToSkip2/=7020124F_002D9FFC_002D4AC3_002D8F3D_002DAAB8E0240759_002Ff_003AStreamWriter_002Ecs_002Fl_003A_002E_002E_003F_002E_002E_003F_002E_002E_003F_002E_002E_003F_002E_002E_003FAppData_003FRoaming_003FJetBrains_003FRider2024_002E3_003Fresharper_002Dhost_003FSourcesCache_003F77aa4ee835b7857bba9fd83ec999bb3b2c73e8da9fb9716560ff67e6bcdaef_003FStreamWriter_002Ecs/@EntryIndexedValue">ForceIncluded</s:String>
 	<s:String x:Key="/Default/CodeInspection/ExcludedFiles/FilesAndFoldersToSkip2/=7020124F_002D9FFC_002D4AC3_002D8F3D_002DAAB8E0240759_002Ff_003AString_002EComparison_002Ecs_002Fl_003A_002E_002E_003F_002E_002E_003F_002E_002E_003F_002E_002E_003F_002E_002E_003FAppData_003FRoaming_003FJetBrains_003FRider2024_002E3_003Fresharper_002Dhost_003FSourcesCache_003F415912dcbf24e76247dde1798c725ce64f23be667aecfc1dd5492e67214b6_003FString_002EComparison_002Ecs/@EntryIndexedValue">ForceIncluded</s:String>
 	<s:String x:Key="/Default/CodeInspection/ExcludedFiles/FilesAndFoldersToSkip2/=7020124F_002D9FFC_002D4AC3_002D8F3D_002DAAB8E0240759_002Ff_003AString_002EManipulation_002Ecs_002Fl_003A_002E_002E_003F_002E_002E_003F_002E_002E_003F_002E_002E_003F_002E_002E_003FAppData_003FRoaming_003FJetBrains_003FRider2024_002E3_003Fresharper_002Dhost_003FSourcesCache_003Fe75a5575ba872c8ea754c015cb363850e6c661f39569712d5b74aaca67263c_003FString_002EManipulation_002Ecs/@EntryIndexedValue">ForceIncluded</s:String>
-	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=155c6584_002De02c_002D4aa3_002D891a_002D51d4eb00d219/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" Name="CheckGuess_WhenInputNotValid_ShouldReturnValidAfterFirstTry" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;&#xD;
+	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=155c6584_002De02c_002D4aa3_002D891a_002D51d4eb00d219/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" IsActive="True" Name="CheckGuess_WhenInputNotValid_ShouldReturnValidAfterFirstTry" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;&#xD;
   &lt;TestAncestor&gt;&#xD;
     &lt;TestId&gt;xUnit::F00617A1-ACD5-4216-A43F-59A9A6D09B36::net9.0::CleanCodeLabb1.Tests.MooGameTests.CheckGuess_WhenInputNotValid_ShouldReturnValidAfterFirstTry&lt;/TestId&gt;&#xD;
   &lt;/TestAncestor&gt;&#xD;
 &lt;/SessionState&gt;</s:String>
-	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=9b432ea5_002D5faa_002D419d_002Da18e_002D2015f7528a0f/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" IsActive="True" Name="Session" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;&#xD;
-  &lt;Or&gt;&#xD;
-    &lt;And&gt;&#xD;
-      &lt;TestAncestor&gt;&#xD;
-        &lt;TestId&gt;xUnit::F00617A1-ACD5-4216-A43F-59A9A6D09B36::net9.0::CleanCodeLabb1.Tests.MooGameTests.ResetTotalGuesses_ShouldSetTotalGuessesToZero&lt;/TestId&gt;&#xD;
-      &lt;/TestAncestor&gt;&#xD;
-      &lt;Category&gt;&amp;lt;Uncategorized&amp;gt;&lt;/Category&gt;&#xD;
-    &lt;/And&gt;&#xD;
-    &lt;TestAncestor&gt;&#xD;
-      &lt;TestId&gt;xUnit::F00617A1-ACD5-4216-A43F-59A9A6D09B36::net9.0::CleanCodeLabb1.Tests.MooGameTests.SetNumberToGuess_ShouldSetNumberToNumberPassedIn&lt;/TestId&gt;&#xD;
-      &lt;TestId&gt;xUnit::F00617A1-ACD5-4216-A43F-59A9A6D09B36::net9.0::CleanCodeLabb1.Tests.MooGameTests.CheckGuess_ValidInput_ShouldReturnInput&lt;/TestId&gt;&#xD;
-      &lt;TestId&gt;xUnit::F00617A1-ACD5-4216-A43F-59A9A6D09B36::net9.0::CleanCodeLabb1.Tests.MooGameTests.CheckGuess_WhenInputValid_ShouldReturnInput&lt;/TestId&gt;&#xD;
-      &lt;TestId&gt;xUnit::F00617A1-ACD5-4216-A43F-59A9A6D09B36::net9.0::CleanCodeLabb1.Tests.MooGameTests.CheckGuess_WhenInputNotValid_ShouldReturnValidAfterFirstTry&lt;/TestId&gt;&#xD;
-      &lt;TestId&gt;xUnit::F00617A1-ACD5-4216-A43F-59A9A6D09B36::net9.0::CleanCodeLabb1.Tests.MooGameTests.GetRandomNumber_ShouldReturnFourCharacters&lt;/TestId&gt;&#xD;
-      &lt;TestId&gt;xUnit::F00617A1-ACD5-4216-A43F-59A9A6D09B36::net9.0::CleanCodeLabb1.Tests.MooGameTests.GetRandomNumber_ShouldNotContainDuplicates&lt;/TestId&gt;&#xD;
-      &lt;TestId&gt;xUnit::F00617A1-ACD5-4216-A43F-59A9A6D09B36::net9.0::CleanCodeLabb1.Tests.MooGameTests.GetResult_ShouldReturnCorrectResult&lt;/TestId&gt;&#xD;
-      &lt;TestId&gt;xUnit::F00617A1-ACD5-4216-A43F-59A9A6D09B36::net9.0::CleanCodeLabb1.Tests.MooGameTests.AskPlayAgain_AnswerIsYes_ShouldReturnTrue&lt;/TestId&gt;&#xD;
-      &lt;TestId&gt;xUnit::F00617A1-ACD5-4216-A43F-59A9A6D09B36::net9.0::CleanCodeLabb1.Tests.MooGameTests.AskPlayAgain_WhenAnswerIsYes_ShouldResetGuesses&lt;/TestId&gt;&#xD;
-      &lt;TestId&gt;xUnit::F00617A1-ACD5-4216-A43F-59A9A6D09B36::net9.0::CleanCodeLabb1.Tests.MooGameTests.AskPlayAgain_WhenAnswerIsNo_ShouldEndGame&lt;/TestId&gt;&#xD;
-      &lt;TestId&gt;xUnit::F00617A1-ACD5-4216-A43F-59A9A6D09B36::net9.0::CleanCodeLabb1.Tests.MooGameTests.AskPlayAgain_WhenFirstAnswerInvalid_ShouldEndGameAndStoreInvalidMessage&lt;/TestId&gt;&#xD;
-      &lt;TestId&gt;xUnit::F00617A1-ACD5-4216-A43F-59A9A6D09B36::net9.0::CleanCodeLabb1.Tests.MooGameTests.PlayRound_ShouldSaveResult&lt;/TestId&gt;&#xD;
-      &lt;TestId&gt;xUnit::F00617A1-ACD5-4216-A43F-59A9A6D09B36::net9.0::CleanCodeLabb1.Tests.MooGameTests.PlayRound_WhenThirdGuessIsRight_ShouldSaveResult&lt;/TestId&gt;&#xD;
-    &lt;/TestAncestor&gt;&#xD;
-  &lt;/Or&gt;&#xD;
+	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=9b432ea5_002D5faa_002D419d_002Da18e_002D2015f7528a0f/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" Name="Session" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;&#xD;
+  &lt;ProjectFile&gt;F00617A1-ACD5-4216-A43F-59A9A6D09B36/f:MooGameTests.cs&lt;/ProjectFile&gt;&#xD;
 &lt;/SessionState&gt;</s:String></wpf:ResourceDictionary>
