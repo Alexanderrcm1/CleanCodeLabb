@@ -75,7 +75,7 @@ public class MooGame : IGame
 	private const string CorrectResult = "BBBB,";
 	public const int MaxCharacters = 4;
 	public bool IsActive { get; set; }
-	public string NumberToGuess { get; set; }
+	public string NumberToGuess { get; set; } = "";
 
 	public MooGame()
 	{
@@ -218,7 +218,7 @@ public interface ILeaderBoard
 public class MooGameLeaderboard : ILeaderBoard
 {
 	public List<string> Stats { get; set; }
-	public const string _separator = "#&#";
+	private const string Separator = "#&#";
 
 	public MooGameLeaderboard(List<string> stats)
 	{
@@ -237,7 +237,7 @@ public class MooGameLeaderboard : ILeaderBoard
 
 		foreach (var stat in Stats)
 		{
-			string[] nameAndGuess = stat.Split(_separator);
+			string[] nameAndGuess = stat.Split(Separator);
 			string name = nameAndGuess[0];
 			int guesses = int.Parse(nameAndGuess[1]);
 			
@@ -283,7 +283,7 @@ public interface IDataStore
 public class TextFileStore : IDataStore
 {
 	public string FilePath { get; set; }
-	private const string _separator = "#&#";
+	private const string Separator = "#&#";
 
 	public TextFileStore(string path)
 	{
@@ -293,7 +293,7 @@ public class TextFileStore : IDataStore
 	public void Save(IPlayer player)
 	{
 		using StreamWriter writer = new StreamWriter(FilePath, append: true);
-		writer.WriteLine(player.Name + _separator + player.TotalGuesses);
+		writer.WriteLine(player.Name + Separator + player.TotalGuesses);
 	}
 
 	public List<String> Read()
@@ -303,7 +303,7 @@ public class TextFileStore : IDataStore
 		{
 			using (var reader = new StreamReader(FilePath))
 			{
-				string line;
+				string? line;
 				while ((line = reader.ReadLine()) != null)
 				{
 					results.Add(line);
@@ -325,7 +325,7 @@ public class MooGamePlayer : IPlayer
 	public string Name { get; set; }
 	public int TotalGames { get; set; }
 	public int TotalGuesses { get; set; }
-	public string CurrentGuess { get; set; }
+	public string CurrentGuess { get; set; } = "";
 
 	public MooGamePlayer(string name)
 	{
